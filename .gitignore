@@ -1,0 +1,7 @@
+# Cache de python
+__pycache__/
+**/__pycache__/
+
+# Directorios de Git
+.git/
+**/.git/

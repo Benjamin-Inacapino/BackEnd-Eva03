@@ -1,0 +1,82 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block content  %}
+
+<div class="container my-5">
+  <div class="row">
+    <div class="col-12">
+      <h1 class="text-center mb-5">Nuestros Productos</h1>
+      <p class="text-center text-muted mb-5">Descubre nuestra amplia gama de productos electrónicos de las mejores marcas del mercado</p>
+    </div>
+  </div>
+
+  <div class="filter-bar d-flex align-items-center gap-2 mb-3">
+    <form method="get" class="d-flex align-items-center w-100" role="search">
+        <input type="search" name="q" value="{{ request.GET.q|default:'' }}" placeholder="Buscar productos..." class="filter-input form-control" />
+        {% if categorias %}
+        <select name="categoria" class="filter-select form-control">
+            <option value="">Todas</option>
+            {% for c in categorias %}
+            <option value="{{ c.id }}" {% if request.GET.categoria == c.id|stringformat:"s" %}selected{% endif %}>{{ c.nombre }}</option>
+            {% endfor %}
+        </select>
+        {% endif %}
+        <button type="submit" class="filter-btn btn btn-primary">Filtrar</button>
+    </form>
+  </div>
+
+  <div class="row mb-5">
+{% if productos %}
+{% for prod in productos %}
+    <div class="col-md-4 mb-4">
+      <a href="{{ request.path }}{{ prod.id }}/" style="text-decoration: none">
+        <div class="card h-100">
+          <img src="{{ prod.imagen.url }}" class="card-img-top" alt="{{ prod.nombre }}">
+          <div class="card-body">
+            <h5 class="card-title">{{ prod.nombre }}</h5>
+            <p class="card-text">{{ prod.descripcion }}</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="h5 text-primary">${{ prod.precio }} CLP</span>
+            </div>
+          </div>
+        </div>
+      </a>
+    </div>
+{% endfor %}
+
+    {% if productos %}
+<nav aria-label="Paginación" class="mt-4">
+  <ul class="pagination justify-content-center gap-2">
+    {% if productos.has_previous %}
+      <li><a class="page-link btn btn-outline-secondary" href="?pagina={{ productos.previous_page_number }}{% for k,v in request.GET.items %}{% if k != 'pagina' %}&{{ k }}={{ v }}{% endif %}{% endfor %}">Anterior</a></li>
+    {% else %}
+      <li><span class="page-link btn disabled">Anterior</span></li>
+    {% endif %}
+
+    {% for num in productos.paginator.page_range %}
+      {% if productos.number == num %}
+        <li><span class="page-link btn btn-primary active">{{ num }}</span></li>
+      {% else %}
+        <li><a class="page-link btn btn-outline" href="?pagina={{ num }}{% for k,v in request.GET.items %}{% if k != 'pagina' %}&{{ k }}={{ v }}{% endif %}{% endfor %}">{{ num }}</a></li>
+      {% endif %}
+    {% endfor %}
+
+    {% if productos.has_next %}
+      <li><a class="page-link btn btn-outline-secondary" href="?pagina={{ productos.next_page_number }}{% for k,v in request.GET.items %}{% if k != 'pagina' %}&{{ k }}={{ v }}{% endif %}{% endfor %}">Siguiente</a></li>
+    {% else %}
+      <li><span class="page-link btn disabled">Siguiente</span></li>
+    {% endif %}
+  </ul>
+</nav>
+{% endif %}
+  </div>
+ </div>
+{% else %}
+
+    <p>Sin resultados</p>
+
+{% endif %}
+
+
+{% endblock %}
+

@@ -1,0 +1,28 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container py-4">
+  <a href="{{ request.session.previous_url }}" class="btn btn-link mb-3">&laquo; Volver</a>
+  <div class="row">
+    <div class="col-md-6">
+      {% if producto.imagen %}
+        <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}" class="img-fluid producto-img mb-3">
+      {% endif %}
+    </div>
+    <div class="col-md-6">
+      <h2 class="mb-2">{{ producto.nombre }}</h2>
+      <p class="text-muted mb-2">Categoría: {{ producto.categoria }}</p>
+      <h3 class="text-primary mb-3">${{ producto.precio }} CLP</h3>
+      <p class="mb-2"><strong>Stock:</strong> {{ producto.stock }}</p>
+      <div class="mt-3 producto-description">
+        {{ producto.descripcion|linebreaks }}
+      </div>
+      <div class="mt-4">
+        <a href="#" class="btn btn-primary btn-lg">Agregar al carrito</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

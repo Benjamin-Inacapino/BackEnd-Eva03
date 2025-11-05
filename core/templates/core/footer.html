@@ -1,0 +1,30 @@
+{% load static %}
+    <!-- Footer -->
+    <div class="container">
+      <footer
+        class="d-flex flex-wrap justify-content-between align-items-center py-3 my-4 border-top"
+      >
+        <div class="col-md-4 d-flex align-items-center">
+          <a
+            href="/"
+            class="mb-3 me-2 mb-md-0 text-body-secondary text-decoration-none lh-1"
+            aria-label="TechCorp"
+          >
+            <img src="{% static 'core/assets/img/logo.png' %}" style="max-height: 100px">
+          </a>
+          <span class="mb-3 mb-md-0 text-body-secondary"
+            >&copy; 2025 TechCorp, Inc</span
+          >
+        </div>
+        <ul class="nav col-md-4 justify-content-end list-unstyled d-flex">
+        {% for red in RedesSociales %}
+          <li class="ms-3">
+            <a href="{{ red.url }}">
+              <img width="24" height="24" aria-hidden="true" id="{{ red.nombre }}" src="{{ red.icono.url }}">
+            </a>
+          </li>
+        {% endfor %}
+
+        </footer>
+      </div>
+    <!-- Fin del footer -->
